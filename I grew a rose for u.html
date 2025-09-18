@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I grew a flower for you — kawaii 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fffaf6;--card:#f7fbff;--ground:#cfeecf;--soil:#6b4f3c;--dress:#ffd6e8;--hair:#6b4b3b;--accent:#ff9bb3}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--bg),#eaf7ff);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto}
+
+    .stage{width:720px;max-width:94vw;height:520px;border-radius:18px;background:linear-gradient(180deg,#ffffff,#f3fbff);box-shadow:0 18px 50px rgba(31,76,106,0.12);position:relative;overflow:hidden;padding:26px}
+
+    /* Cute top-left replay */
+    .controls{position:absolute;left:18px;top:18px}
+    button{background:#fff;border:0;padding:8px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(15,50,80,0.06);cursor:pointer;font-weight:700}
+
+    /* sun */
+    .sun-wrap{position:absolute;top:28px;right:28px;width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+    .sun{width:86px;height:86px;border-radius:50%;background:linear-gradient(180deg,#fff29a,#ffd24d);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,187,68,0.15);transform:scale(0.6);opacity:0}
+    .sun.face{font-size:20px}
+    .sun.show{animation:pop 1000ms cubic-bezier(.2,.9,.3,1) forwards}
+
+    @keyframes pop{to{transform:scale(1);opacity:1}}
+
+    /* ground */
+    .ground{position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,var(--ground),#95d18f);border-top-left-radius:40px;border-top-right-radius:40px}
+    .pot-area{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;width:340px;height:200px}
+
+    /* soil & pot */
+    .pot{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:220px;height:110px;border-radius:14px;background:linear-gradient(180deg,#b76a55,#8a4b3e);box-shadow:inset 0 -8px 22px rgba(0,0,0,0.12)}
+    .soil{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;width:180px;height:36px;background:var(--soil);border-radius:999px}
+
+    /* seed */
+    .seed{position:absolute;left:50%;transform:translateX(-50%) translateY(-6px);bottom:86px;width:14px;height:16px;background:linear-gradient(120deg,#7a452d,#a86e4a);border-radius:50%;opacity:0}
+
+    /* sprout & bloom */
+    .sprout{position:absolute;left:50%;transform:translateX(-50%);bottom:104px;width:160px;height:260px;pointer-events:none}
+    .stem{position:absolute;left:50%;transform:translateX(-50%);bottom:62px;width:8px;height:0;background:linear-gradient(#55c06a,#2f8f4a);border-radius:6px}
+    .leaf{position:absolute;width:38px;height:20px;background:linear-gradient(#6fd08b,#2f8f4a);border-radius:20px;opacity:0}
+    .leaf.l1{left:calc(50% - 26px);bottom:140px;transform:rotate(-30deg)}
+    .leaf.l2{left:calc(50% + 6px);bottom:120px;transform:rotate(30deg)}
+
+    .bud{position:absolute;left:50%;transform:translateX(-50%) translateY(0) scale(0);bottom:200px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+    .petal{position:absolute;width:40px;height:48px;border-radius:60% 60% 40% 40%;background:var(--accent);opacity:0;transform:scale(0.2)}
+    .petal.p1{left:50%;top:6%;transform:translateX(-50%) rotate(0deg)}
+    .petal.p2{left:20%;top:28%;transform:rotate(-40deg)}
+    .petal.p3{right:20%;top:28%;transform:rotate(40deg)}
+    .petal.p4{left:10%;top:52%;transform:rotate(-70deg)}
+    .petal.p5{right:10%;top:52%;transform:rotate(70deg)}
+
+    .bloomed .bud{transform:translateX(-50%) translateY(-20px) scale(1)}
+    .bloomed .petal{opacity:1;transform:scale(1)}
+
+    /* kawaii girl (SVG) */
+    .girl-wrap{position:absolute;left:64px;bottom:56px;width:160px;height:260px;pointer-events:none}
+    svg.kawaii{width:160px;height:260px;display:block}
+    .girl-enter{animation:girl-enter 1100ms cubic-bezier(.2,.9,.3,1) forwards}
+    @keyframes girl-enter{from{transform:translateX(-180px)} to{transform:translateX(0)}}
+
+    /* pose classes added by JS */
+    .pose-bend .arm-left{transform-origin:90% 10%;transform:rotate(20deg)}
+    .pose-bend .body{transform:translateY(6px)}
+    .pose-water .can{transform-origin:22% 28%;transform:rotate(-32deg)}
+    .pose-cheer .arm-left{transform-origin:10% 10%;transform:rotate(-50deg)}
+
+    /* watering can (svg child) drops */
+    .drop{position:absolute;width:10px;height:14px;border-radius:8px;background:linear-gradient(#9ee0ff,#61bff0);opacity:0}
+
+    /* message */
+    .message{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;background:rgba(255,255,255,0.96);padding:12px 18px;border-radius:999px;font-family:Pacifico, cursive;font-size:20px;color:#b83a5e;box-shadow:0 10px 24px rgba(18,30,50,0.08);opacity:0}
+    .message.show{animation:msg-in 900ms ease forwards}
+    @keyframes msg-in{from{opacity:0;transform:translateX(-50%) translateY(6px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+    /* timings helpers - make everything slow and cute */
+    .slow-transition{transition:all 800ms cubic-bezier(.2,.9,.3,1)}
+  </style>
+</head>
+<body>
+  <div class="stage" role="application" aria-label="Kawaii scene where a girl grows a flower">
+    <div class="controls"><button id="replay">Replay</button></div>
+
+    <div class="sun-wrap"><div id="sun" class="sun" aria-hidden="true">😊</div></div>
+
+    <div class="pot-area">
+      <div class="pot" aria-hidden></div>
+      <div class="soil" aria-hidden></div>
+
+      <div id="seed" class="seed" aria-hidden="true" title="seed"></div>
+
+      <div id="sprout" class="sprout">
+        <div id="stem" class="stem"></div>
+        <div id="leaf1" class="leaf l1"></div>
+        <div id="leaf2" class="leaf l2"></div>
+
+        <div id="bud" class="bud">
+          <div class="petal p1"></div>
+          <div class="petal p2"></div>
+          <div class="petal p3"></div>
+          <div class="petal p4"></div>
+          <div class="petal p5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- kawaii girl as inline SVG for full control -->
+    <div id="girl" class="girl-wrap" aria-hidden="true">
+      <svg class="kawaii" viewBox="0 0 160 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- body group -->
+        <g id="bodyGroup">
+          <!-- skirt/dress -->
+          <ellipse class="body" cx="80" cy="178" rx="42" ry="36" fill="#ffd6e8" stroke="#d98aa8" stroke-width="2" />
+          <!-- legs -->
+          <rect x="58" y="200" width="12" height="28" rx="6" fill="#ffe6f0" />
+          <rect x="90" y="200" width="12" height="28" rx="6" fill="#ffe6f0" />
+
+          <!-- head -->
+          <circle cx="80" cy="96" r="40" fill="#fff1f6" stroke="#e6b5c8" stroke-width="2"/>
+          <!-- hair -->
+          <path d="M42 92c6-36 46-50 76-34 2 1 10 8 10 20 0 0-8-12-20-6-12 6-60 14-66 22z" fill="#6b4b3b"/>
+
+          <!-- eyes (kawaii spark) -->
+          <g fill="#2b2b2b">
+            <ellipse cx="67" cy="96" rx="8" ry="10" />
+            <ellipse cx="93" cy="96" rx="8" ry="10" />
+          </g>
+          <g fill="#fff">
+            <circle cx="65" cy="92" r="2.5" />
+            <circle cx="91" cy="92" r="2.5" />
+          </g>
+
+          <!-- blush -->
+          <ellipse cx="56" cy="108" rx="6" ry="4" fill="#ffb6d1" opacity="0.9" />
+          <ellipse cx="104" cy="108" rx="6" ry="4" fill="#ffb6d1" opacity="0.9" />
+
+          <!-- smile -->
+          <path d="M70 112 q10 10 20 0" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- left arm (will animate) -->
+          <g id="armLeft" class="arm-left" transform-origin="80 130">
+            <path d="M44 140 q18 10 36 6" stroke="#fff1f6" stroke-width="8" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- right arm -->
+          <g id="armRight" class="arm-right">
+            <path d="M116 140 q-18 10 -36 6" stroke="#fff1f6" stroke-width="8" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- watering can held by girl (positioned near left hand) -->
+          <g id="canGroup" transform="translate(36,122)" class="can">
+            <rect x="0" y="-6" width="46" height="26" rx="4" fill="#9ad0ff" stroke="#6a9fcf" stroke-width="2" />
+            <rect x="-14" y="2" width="14" height="6" rx="3" fill="#9ad0ff" stroke="#6a9fcf" stroke-width="2" />
+            <path d="M46 6c10 2 18 8 8 16" stroke="#6a9fcf" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- place for water drops (absolute so JS can append) -->
+    <div id="dropsHolder"></div>
+
+    <div id="sunshine" aria-hidden class="sun" style="position:absolute;right:48px;top:40px"></div>
+
+    <div id="message" class="message">I grew a flower for you 🌹</div>
+
+    <div class="ground" aria-hidden></div>
+  </div>
+
+  <script>
+    /* Sequence: 1) entrance & sow, 2) bend & drop seed, 3) stand & water, 4) sunshine, 5) stem grows, 6) bloom, 7) cheer & message */
+    const girl = document.getElementById('girl');
+    const seed = document.getElementById('seed');
+    const can = document.getElementById('canGroup');
+    const dropsHolder = document.getElementById('dropsHolder');
+    const sun = document.getElementById('sun');
+    const stem = document.getElementById('stem');
+    const bud = document.getElementById('bud');
+    const stage = document.querySelector('.stage');
+    const bodyGroup = document.getElementById('bodyGroup');
+    const armLeft = document.getElementById('armLeft');
+    const message = document.getElementById('message');
+    const replay = document.getElementById('replay');
+
+    function reset(){
+      // reset classes and styles
+      girl.style.transform = '';
+      girl.classList.remove('pose-bend','pose-water','pose-cheer');
+      seed.style.opacity = 0; seed.style.transform='translateX(-50%) translateY(-6px)';
+      sun.className = 'sun'; sun.style.opacity = 0; sun.style.transform = '';
+      stem.style.height = '0px';
+      bud.parentElement.classList.remove('bloomed');
+      // remove drops
+      dropsHolder.innerHTML='';
+      message.classList.remove('show'); message.style.opacity=0;
+      // reset can rotation
+      can.setAttribute('transform','translate(36,122)');
+    }
+
+    function createDrop(x,y,delay){
+      const d = document.createElement('div');
+      d.className = 'drop';
+      d.style.left = (x)+'px';
+      d.style.top = (y)+'px';
+      d.style.position='absolute';
+      d.style.opacity = 0;
+      d.style.width = '10px'; d.style.height='14px'; d.style.borderRadius='8px';
+      d.style.background = 'linear-gradient(#9ee0ff,#61bff0)';
+      d.style.transition = 'transform 1200ms cubic-bezier(.2,.9,.3,1), opacity 1200ms linear';
+      dropsHolder.appendChild(d);
+      setTimeout(()=>{ d.style.opacity=1; d.style.transform='translateY(80px)'; }, delay);
+      setTimeout(()=>{ d.style.opacity=0; d.remove(); }, delay+1600);
+    }
+
+    function startSequence(){
+      reset();
+      // 0: girl enters
+      girl.style.transform = 'translateX(-220px)';
+      setTimeout(()=>{ girl.style.transition='transform 900ms cubic-bezier(.2,.9,.3,1)'; girl.style.transform='translateX(0)'; girl.classList.add('girl-enter'); }, 100);
+
+      // 1: she bends to sow after entering
+      setTimeout(()=>{
+        girl.classList.add('pose-bend');
+        // show seed dropping
+        seed.style.transition='opacity 400ms ease, transform 800ms cubic-bezier(.2,.9,.3,1)';
+        seed.style.opacity=1; seed.style.transform='translateX(-50%) translateY(8px)';
+      }, 1200);
+
+      // small pause then stand & take watering can
+      setTimeout(()=>{
+        girl.classList.remove('pose-bend');
+        // move can into pouring position (we'll rotate later)
+        can.setAttribute('transform','translate(36,112)');
+      }, 2600);
+
+      // 2: she brings watering can forward and tilts to pour
+      setTimeout(()=>{
+        girl.classList.add('pose-water');
+        // tilt the can visually
+        can.setAttribute('transform','translate(36,112) rotate(-28)');
+        // produce drops from near spout - compute rough coordinates relative to stage
+        const stageRect = stage.getBoundingClientRect();
+        const baseX = stageRect.left + 36 + 20; // approx
+        const baseY = stageRect.top + 122 + 20;
+        // create several drops slowly
+        for(let i=0;i<6;i++) createDrop(baseX + i*6, baseY + i*2, 300*i);
+      }, 3200);
+
+      // stop watering and reveal sun slowly
+      setTimeout(()=>{
+        can.setAttribute('transform','translate(36,122) rotate(0)');
+        girl.classList.remove('pose-water');
+        // sun pops
+        sun.classList.add('show');
+      }, 6800);
+
+      // 3: stem grows slowly (long duration)
+      setTimeout(()=>{
+        stem.style.transition='height 4200ms cubic-bezier(.2,.9,.3,1)';
+        stem.style.height='160px';
+        // show leaves
+        const l1 = document.getElementById('leaf1'); const l2 = document.getElementById('leaf2');
+        l1.style.transition='opacity 900ms ease, transform 900ms ease'; l2.style.transition='opacity 900ms ease, transform 900ms ease';
+        l1.style.opacity=1; l2.style.opacity=1; l1.style.transform='rotate(-30deg)'; l2.style.transform='rotate(30deg)';
+      }, 7600);
+
+      // 4: bud appears and petals unfold
+      setTimeout(()=>{
+        bud.parentElement.classList.add('bloomed');
+        const petals = bud.querySelectorAll('.petal');
+        petals.forEach((p,i)=>{ setTimeout(()=>{ p.style.transition='all 900ms cubic-bezier(.2,.9,.3,1)'; p.style.opacity=1; p.style.transform='scale(1)'; }, i*160); });
+      }, 11800);
+
+      // 5: girl raises hands and cheers
+      setTimeout(()=>{
+        girl.classList.add('pose-cheer');
+      }, 13600);
+
+      // 6: show message slowly
+      setTimeout(()=>{
+        message.classList.add('show');
+      }, 14200);
+    }
+
+    replay.addEventListener('click', ()=>{ startSequence(); });
+    // start on load
+    window.addEventListener('load', ()=>{ startSequence(); });
+  </script>
+</body>
+</html>
